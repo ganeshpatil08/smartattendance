@@ -1,0 +1,10 @@
+<a href="{% url 'teacher_dashboard' %}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+    <i class="fas fa-home"></i> <span>Dashboard</span>
+</a>
+<a href="{% url 'mark_attendance_manual' %}"
+    class="nav-link {% if active_page == 'mark_attendance' %}active{% endif %}">
+    <i class="fas fa-clipboard-check"></i> <span>Mark Attendance</span>
+</a>
+<a href="{% url 'my_lectures' %}" class="nav-link {% if active_page == 'my_lectures' %}active{% endif %}">
+    <i class="fas fa-list-ul"></i> <span>My Lectures</span>
+</a>

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}My Lectures{% endblock %}
+{% block page_title %}My Lectures{% endblock %}
+
+{% block sidebar %}
+{% include 'includes/sidebar_teacher.html' with active_page='my_lectures' %}
+{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="card-body">
+        <h5 class="fw-bold mb-4">Scheduled Lectures</h5>
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Subject</th>
+                    <th>Class</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in lectures %}
+                <tr>
+                    <td>{{ l.get_day_of_week_display }}</td>
+                    <td>{{ l.start_time }} - {{ l.end_time }}</td>
+                    <td>{{ l.subject.name }}</td>
+                    <td>{{ l.subject.class_assigned }}</td>
+                    <td>
+                        <a href="{% url 'mark_attendance_manual_lecture' l.id %}"
+                            class="btn btn-sm btn-outline-primary rounded-pill">Mark Attendance</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">No lectures assigned.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

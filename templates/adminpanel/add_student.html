@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Student{% endblock %}
+{% block page_title %}Register New Student{% endblock %}
+
+{% block sidebar %}
+{% include 'includes/sidebar_admin.html' with active_page='students' %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="glass-card p-4">
+            <div class="d-flex align-items-center mb-4 border-bottom pb-3">
+                <div class="icon-circle bg-primary bg-opacity-10 text-primary me-3">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h5 class="fw-bold m-0 text-primary">Student Details</h5>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="row g-3">
+
+                    <!-- USERNAME -->
+                    <div class="col-md-6">
+                        <label class="form-label">Username <span class="text-danger">*</span></label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                        <div class="text-danger small">
+                            {{ form.username.errors.0 }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="col-md-6">
+                        <label class="form-label">Password <span class="text-danger">*</span></label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                        <div class="text-danger small">
+                            {{ form.password.errors.0 }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- FIRST NAME -->
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+                        {{ form.first_name }}
+                    </div>
+
+                    <!-- LAST NAME -->
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        {{ form.last_name }}
+                    </div>
+
+                    <!-- CLASS -->
+                    <div class="col-md-6">
+                        <label class="form-label">Class</label>
+                        {{ form.student_class }}
+                    </div>
+
+                    <!-- ROLL NUMBER -->
+                    <div class="col-md-6">
+                        <label class="form-label">Roll Number</label>
+                        {{ form.roll_number }}
+                    </div>
+
+                    <!-- INFO -->
+                    <div class="col-md-12">
+                        <div class="alert alert-light border border-secondary border-opacity-25">
+                            <i class="fas fa-info-circle me-2 text-primary"></i>
+                            RFID Tag and Fingerprint ID can be registered later via IoT devices.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-end">
+                    <a href="{% url 'manage_students' %}" class="btn btn-outline-secondary me-2">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        Create Student
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Apply Bootstrap styling to all form fields
+    document.querySelectorAll('input, select, textarea').forEach(function (input) {
+        if (!input.classList.contains('form-check-input')) {
+            input.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}

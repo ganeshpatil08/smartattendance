@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Mark Attendance{% endblock %}
+
+{% block sidebar %}
+{% include 'includes/sidebar_teacher.html' with active_page='mark_attendance' %}
+{% endblock %}
+
+{% block content %}
+<h2>Manual Attendance Override</h2>
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% if lecture %}
+<h4 class="text-muted">For Lecture: {{ lecture }}</h4>
+{% endif %}
+
+<div class="card mt-4 p-4">
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Student</label>
+            {{ form.student }}
+            <!-- In a real app, this should be a searchable dropdown or list of students in the class -->
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            {{ form.status }}
+        </div>
+        <button type="submit" class="btn btn-primary">Mark Attendance</button>
+    </form>
+</div>
+{% endblock %}

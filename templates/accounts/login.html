@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AttendIQ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'img/out.avif' %}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .login-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .login-card-wrapper {
+            display: flex;
+            width: 1000px;
+            height: 600px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-image-section {
+            flex: 1;
+            background: rgba(37, 99, 235, 0.1);
+            /* Subtle blue tint */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .illustration-overlay {
+            width: 80%;
+            max-width: 300px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .login-form-section {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .role-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .role-tab {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .role-tab.active {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        .college-logo-area {
+            text-center: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: #e0e7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #2563eb;
+            font-size: 2rem;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            border-color: #2563eb;
+        }
+
+        .btn-login {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #1d4ed8;
+        }
+
+        .form-check-input:checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-card-wrapper">
+            <!-- Left Side: Image -->
+            <div class="login-image-section">
+                <img src="{% static 'img/login.png' %}" alt="Login Illustration"
+                    style="max-width: 90%; max-height: 90%; object-fit: contain;">
+            </div>
+
+            <!-- Right Side: Form -->
+            <div class="login-form-section">
+
+                <div class="role-tabs">
+                    <div class="role-tab active">Student</div>
+                    <div class="role-tab">Teacher</div>
+                    <div class="role-tab">Admin</div>
+                </div>
+
+                <div class="college-logo-area">
+                    <div class="avatar-circle">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">AttendIQ</h5>
+                    <small class="text-primary fw-bold letter-spacing-1">LOGIN PANEL</small>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                    <div
+                        class="alert alert-danger py-2 mb-3 text-center small border-0 bg-danger bg-opacity-10 text-danger">
+                        Invalid Credentials
+                    </div>
+                    {% endif %}
+
+                    <input type="text" name="username" class="form-control" placeholder="Enrollment Number / Username"
+                        required>
+                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-login">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple script to handle visual tab switching
+        const tabs = document.querySelectorAll('.role-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                // Check icon based on tab
+                const icon = document.querySelector('.avatar-circle i');
+                if (tab.innerText === 'Student') icon.className = 'fas fa-user-graduate';
+                if (tab.innerText === 'Teacher') icon.className = 'fas fa-chalkboard-teacher';
+                if (tab.innerText === 'Admin') icon.className = 'fas fa-user-shield';
+            });
+        });
+    </script>
+
+</body>
+
+</html>
